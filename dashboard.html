@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Inbox · NGL{% endblock %}
+{% block content %}
+<header class="dashhead">
+  <div><p class="eyebrow">PRIVATE INBOX</p><h1>Your messages</h1><p class="sub">{{ messages|length }} submission(s)</p></div>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <button class="secondary" type="submit">Log out</button>
+  </form>
+</header>
+{% if messages %}
+  <div class="inbox">
+    {% for item in messages %}
+      <article class="message">
+        <div class="msgmeta"><span>Sender: {% if item.sender %}@{{ item.sender }}{% else %}Anonymous (no username provided){% endif %} · Submission #{{ item.id }}</span><time>{{ item.created_at[:16].replace("T", " ") }} UTC</time></div>
+        <p>{{ item.body }}</p>
+        <form method="post" action="{{ url_for('delete_message', message_id=item.id) }}" onsubmit="return confirm('Delete this message?')">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="danger" type="submit">Delete</button>
+        </form>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">Nothing here yet. Share your public link to receive messages.</div>
+{% endif %}
+{% endblock %}

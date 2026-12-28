@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="avatar">NGL</div>
+  <p class="eyebrow">A LITTLE SPACE FOR HONESTY</p>
+  <h1>Not Gonna Lie.</h1>
+  <p class="sub">Say what you really think. Your message won't show your name publicly.</p>
+  <form method="post" class="panel">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="sender">Your username or nickname <span class="optional">(optional)</span></label>
+    <input id="sender" type="text" name="sender" maxlength="40" placeholder="@yourname or a nickname" autocomplete="off">
+    <p class="hint">If you provide one, the profile owner can see it with your message.</p>
+    <label for="message">Your message</label>
+    <textarea id="message" name="message" maxlength="2000" minlength="2" placeholder="Type something honest..." required></textarea>
+    <details class="terms">
+      <summary>Read the Terms &amp; Conditions</summary>
+      <p>By submitting a message, you confirm that you are choosing to send it voluntarily. You may optionally enter a username, social-media handle, or nickname. If you provide one, it will be stored with your message and visible to the profile owner in the password-protected dashboard; it will not be displayed publicly by this page. If you leave the field blank, the message will be stored without a sender name or handle. This application does not ask for or intentionally store your phone number, email address, IP address, or browser identity. A username or nickname is not independently verified, so do not assume it proves who someone is. Your message and any username you provide are stored so the profile owner can read and manage them. The owner may review, delete, or choose to share a message, including its text and any username you supplied. Do not include passwords, private information belonging to others, threats, harassment, hate speech, unlawful content, or material intended to harm someone. You are responsible for the content you submit. Messages may be retained until deleted by the owner. By ticking the agreement box and pressing Send, you confirm that you have read and understood these terms, including who can see the username you provide, and agree to them.</p>
+    </details>
+    <label class="agree"><input type="checkbox" name="agree" value="yes" required> I have read and agree to the Terms &amp; Conditions.</label>
+    <button type="submit">Send anonymously <span>↗</span></button>
+  </form>
+  <p class="foot">No account needed · No identity fields collected</p>
+</section>
+{% endblock %}

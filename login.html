@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Owner login · NGL{% endblock %}
+{% block content %}
+<section class="hero narrow">
+  <p class="eyebrow">PRIVATE AREA</p>
+  <h1>Owner login</h1>
+  <p class="sub">Enter your dashboard password to view submissions.</p>
+  <form method="post" class="panel">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" autocomplete="current-password" required>
+    <button type="submit">Unlock dashboard</button>
+  </form>
+  <a class="back" href="{{ url_for('home') }}">← Back to submission page</a>
+</section>
+{% endblock %}
